@@ -423,7 +423,11 @@ document.addEventListener('keydown',e=>{
   else if(k==='ArrowLeft'||k==='ArrowRight'){ focusIdx = k==='ArrowLeft'?0:1; tiles.forEach((t,i)=>t.classList.toggle('focus',i===focusIdx)); }
   else if((k==='Enter'||k===' ') && focusIdx>=0){ e.preventDefault(); launch(tiles[focusIdx].dataset.app); }
 });
-setTimeout(()=>toast(DATA.lists.length ? `Quay số: ${DATA.lists.map(l=>l.name+' ('+l.people.length+')').join(' · ')} · Bấm C để chuẩn bị dữ liệu` : 'Bấm phím C (hoặc ⚙ góc phải dưới) để dán danh sách quay số / câu hỏi đố vui',4200),700);
+/* bản web: gắn biểu tượng app + bộ nhớ đệm offline (file mở trực tiếp thì bỏ qua) */
+if(/^https?:$/.test(location.protocol)){
+  [['manifest','manifest.webmanifest'],['apple-touch-icon','apple-touch-icon.png']].forEach(([r,h])=>{ const l=document.createElement('link'); l.rel=r; l.href=h; document.head.appendChild(l); });
+  if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
 </script>
 </body>
 </html>
