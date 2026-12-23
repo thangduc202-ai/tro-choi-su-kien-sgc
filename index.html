@@ -227,7 +227,7 @@ function guessPeople(rows){
     let best=-1,bs=0; for(let c=0;c<ncol;c++){ const s=score(c); if(s>bs){bs=s;best=c;} }
     m.mnv=best;
     const textCols=[]; for(let c=0;c<ncol;c++){ if(c===best) continue; const t=body.filter(r=>/[A-Za-zÀ-ỹ]/.test(r[c]||'')).length; if(t>body.length*.5) textCols.push(c); }
-    m.ten=textCols[0]??-1; m.cd=textCols[1]??-1;
+    m.ten=textCols.length>0?textCols[0]:-1; m.cd=textCols.length>1?textCols[1]:-1;
   }
   const header = hdr>=0 ? rows[hdr] : null;
   return {m, hdr, ncol, header};
@@ -412,7 +412,7 @@ async function readXlsx(buf){
   const out=[];
   for(const sh of tags(X(await get('xl/workbook.xml')),'sheet')){
     if((sh.getAttribute('state')||'visible')!=='visible') continue;
-    const rid=sh.getAttribute('r:id')||[...sh.attributes].find(a=>a.localName==='id')?.value;
+    const rid=sh.getAttribute('r:id')||(([...sh.attributes].find(a=>a.localName==='id'))||{}).value;
     let tg=rels[rid]; if(!tg) continue; tg=tg.startsWith('/')?tg.slice(1):'xl/'+tg.replace(/^\.\//,'');
     const doc=X(await get(tg)); if(!doc) continue;
     const rows=[];
@@ -420,9 +420,9 @@ async function readXlsx(buf){
       const arr=[]; let k=0;
       tags(row,'c').forEach(c=>{
         const ref=c.getAttribute('r'); if(ref){ const L=ref.replace(/\d+/g,''); k=0; for(const ch of L) k=k*26+ch.charCodeAt(0)-64; k--; }
-        const t=c.getAttribute('t'), v=tags(c,'v')[0]?.textContent ?? '';
+        const t=c.getAttribute('t'), v=(tags(c,'v')[0]||{textContent:''}).textContent;
         let val;
-        if(t==='s') val=shared[+v]??'';
+        if(t==='s') val=shared[+v]==null?'':shared[+v];
         else if(t==='inlineStr') val=tags(c,'t').map(x=>x.textContent).join('');
         else if(t==='b') val=v==='1'?'TRUE':'FALSE';
         else if(t==='str'||t==='e') val=v;
@@ -431,7 +431,7 @@ async function readXlsx(buf){
           else if(/[.eE]/.test(v) && isFinite(+v)) val=String(parseFloat((+v).toPrecision(12))); }
         arr[k]=val; k++;
       });
-      rows.push(Array.from(arr,x=>x??''));
+      rows.push(Array.from(arr,x=>x==null?'':x));
     });
     out.push({name:sh.getAttribute('name')||'', rows:rows.map(r=>r.map(clean)).filter(r=>r.some(x=>x))});
   }
