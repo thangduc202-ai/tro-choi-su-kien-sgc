@@ -1,5 +1,5 @@
 /* Bộ nhớ đệm offline – Trò chơi sự kiện SGC. Mở có mạng 1 lần, lần sau mở được khi mất mạng. */
-const CACHE = 'sgcgame-d6fda8eb05';
+const CACHE = 'sgcgame-8b94697f8c';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
