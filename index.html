@@ -89,6 +89,47 @@ table.pv td.c{color:#8ff0b0;font-weight:800}
 #dropz b{white-space:nowrap;font-size:min(30px,4.6vw)}
 #dropz div{padding:48px min(64px,4vw);border:3px dashed rgba(247,210,114,.85);border-radius:28px;color:#ffe9a8;font:700 30px/1.45 "MSGC",Arial,sans-serif;text-align:center;max-width:80vw}
 #dropz small{display:block;margin-top:10px;font:600 18px "MSGC",Arial,sans-serif;color:#b9cbf3}
+
+/* ===== 28/12: nút Cài đặt luôn hiện ===== */
+#gear{opacity:.8;pointer-events:auto;transform:none;width:auto;height:48px;padding:0 20px 0 14px;border-radius:24px;gap:9px;font:700 17px "MSGC",Arial,sans-serif;letter-spacing:.3px;right:22px;bottom:20px;transition:opacity .3s,background .2s}
+#gear:hover{opacity:1;background:rgba(10,36,103,.95)}
+body.idle #gear{opacity:.3}
+#gear svg{width:24px;height:24px}
+/* ===== bảng cài đặt dạng hình ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 26px}
+.step{position:relative;background:rgba(0,10,45,.45);border:1px solid rgba(238,199,100,.35);border-radius:18px;padding:18px 12px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.step i{position:absolute;left:12px;top:10px;font:800 15px "MSGC",Arial,sans-serif;color:#0b1d4a;background:#ffe07a;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal}
+.step svg{width:64px;height:64px;fill:none;stroke:url(#gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.step b{font-weight:800;font-size:17px;color:#fff;line-height:1.3}
+.step small{font-weight:600;font-size:13px;color:#b9cbf3}
+.step:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:10px;border-top:2.5px solid #ffe07a;border-right:2.5px solid #ffe07a;transform:translateY(-50%) rotate(45deg);opacity:.8}
+.sec>h2{font-size:24px;margin-bottom:12px}
+.up{display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:rgba(0,10,45,.45);border:2px dashed rgba(247,210,114,.55);border-radius:18px;padding:18px 22px}
+.up .ex{flex:1;min-width:320px}
+.up .cap{margin-top:6px;font-weight:600;font-size:13px;color:#b9cbf3}
+.xl{border-collapse:collapse;font:600 14px "MSGC",Arial,sans-serif;background:#fff;color:#1f2a44;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.xl th{background:#1d6f42;color:#fff;font-weight:700;padding:7px 14px;border-right:1px solid rgba(255,255,255,.25);white-space:nowrap}
+.xl td{padding:6px 14px;border-right:1px solid #d8dde6;border-top:1px solid #d8dde6;white-space:nowrap}
+.xl td.dim{color:#9aa3b5}
+.up .go{display:flex;flex-direction:column;align-items:center;gap:8px}
+.btn.big{padding:15px 26px;font-size:18px;border-radius:14px}
+.btn.big svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.up .go small{font-weight:600;font-size:13px;color:#b9cbf3}
+.now{margin-top:12px;font-weight:700;font-size:16px}
+details.more{margin-top:14px}
+details.more>summary{cursor:pointer;font-weight:700;font-size:14px;color:#b9cbf3;list-style:none;display:inline-flex;align-items:center;gap:6px}
+details.more>summary::before{content:"▸";transition:transform .2s}
+details.more[open]>summary::before{transform:rotate(90deg)}
+@media (max-width:820px){.steps{grid-template-columns:repeat(2,1fr)}.step:nth-child(2)::after{display:none}}
+
+.up{transition:border-color .2s,background .2s}
+.up.hot{border-color:#ffe07a;background:rgba(247,210,114,.12)}
+.ways{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:250px}
+.ways .btn{justify-content:center}
+.ways .drop{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;color:#b9cbf3;padding:6px 0 0}
+.ways .drop svg{width:22px;height:22px;fill:none;stroke:#ffe07a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ways .or{font-weight:600;font-size:12px;color:#8fa6d8;text-align:center;margin:-2px 0}
+.btn.ghost svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -108,54 +149,78 @@ table.pv td.c{color:#8ff0b0;font-weight:800}
 
 <iframe id="app" title="Trò chơi" allow="fullscreen; autoplay" allowfullscreen></iframe>
 
-<button id="gear" title="Cài đặt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+<button id="gear" title="Cài đặt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Cài đặt</span></button>
 <div id="gearMenu">
   <button data-act="setup"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></svg><span>Chuẩn bị dữ liệu</span><kbd>C</kbd></button>
   <button data-act="full"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Toàn màn hình</span><kbd>F</kbd></button>
 </div>
 
-<!-- ================= BẢNG CHUẨN BỊ DỮ LIỆU ================= -->
+<!-- ================= BẢNG CÀI ĐẶT (28/12: ít chữ, có hình) ================= -->
 <div id="setup"><div class="wrap">
-  <div class="top"><h1>Chuẩn bị dữ liệu chương trình</h1>
-    <button class="btn ghost" id="bHome">← Về trang trình chiếu</button></div>
-  <div class="guide">
-    Làm một lần trước mỗi chương trình (dữ liệu chỉ lưu trên máy này, không gửi đi đâu):
-    <ol>
-      <li><b>Quay số:</b> trong Excel, bôi đen bảng danh sách (gồm các cột <b>Mã NV</b>, <b>Họ và tên</b>, <b>Chức danh</b>, có hoặc không có dòng tiêu đề) → <b>Ctrl+C</b> → dán vào ô bên dưới. Mỗi đêm/ca dán một danh sách riêng.</li>
-      <li><b>Đố vui:</b> bôi đen bảng câu hỏi (các cột <b>Câu hỏi</b>, <b>Đáp án A</b>, <b>B</b>, <b>C</b>, <b>Đáp án đúng</b>) → Ctrl+C → dán vào ô Đố vui. Không dán thì dùng bộ câu hỏi mặc định.</li>
-      <li>Xem dòng kiểm tra màu vàng/đỏ (nếu có) rồi bấm <b>Lưu &amp; về trình chiếu</b>.</li>
-      <li>Nên bấm <b>Xuất file dữ liệu</b> để cất bản sao, mang sang máy khác thì bấm <b>Mở file Excel / dữ liệu</b>.</li>
-      <li>Cách nhanh nhất: <b>kéo thả file Excel danh sách</b> (hoặc file .json) vào trang – mỗi sheet là một danh sách, sheet có cột Câu hỏi là bộ đố vui.</li>
-    </ol>
+  <div class="top"><h1>Cài đặt</h1>
+    <button class="btn ghost" id="bFull">⛶ Toàn màn hình</button>
+    <button class="btn ghost" id="bHome">← Về trình chiếu</button></div>
+
+  <div class="steps">
+    <div class="step"><i>1</i>
+      <svg viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>
+      <b>Tải file mẫu</b><button class="btn gold sm" id="bMau">⬇ File mẫu Excel</button></div>
+    <div class="step"><i>2</i>
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg>
+      <b>Điền danh sách<br>&amp; câu hỏi</b></div>
+    <div class="step"><i>3</i>
+      <svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg>
+      <b>Nạp dữ liệu</b><small>Tải tệp · Dán Excel · Kéo thả</small></div>
+    <div class="step"><i>4</i>
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M10 7.5v5l4-2.5zM8 20h8M12 16v4"/></svg>
+      <b>Lưu &amp; trình chiếu</b></div>
   </div>
 
   <div class="sec">
     <h2>🎲 Quay số may mắn</h2>
-    <p>Số may mắn = mã nhân viên (đủ 7–8 số). Máy bốc ngẫu nhiên một người trong danh sách đang chọn, rồi hiện họ tên – mã NV – chức danh.</p>
+    <div class="up" data-mode="people">
+      <div class="ex">
+        <table class="xl"><tr><th>Mã NV</th><th>Họ và tên</th><th>Chức danh</th></tr>
+          <tr><td>4100123</td><td>Nguyễn Văn A</td><td class="dim">Kỹ sư</td></tr>
+          <tr><td>41001234</td><td>Trần Thị B</td><td class="dim">(có thể trống)</td></tr></table>
+        <div class="cap">Mỗi sheet = một danh sách (vd: Đêm 29/12, Đêm 30/12)</div></div>
+      <div class="ways"><label class="btn gold big"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Tải tệp lên<input type="file" id="fPeople" accept=".xlsx,.xlsm,.csv,.json" hidden></label>
+        <button class="btn ghost" id="bAddList"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2M9 12h6M9 16h4"/></svg>Dán từ Excel</button>
+        <div class="drop"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.9-2.6L4.4 14a1.5 1.5 0 0 1 2.4-1.8L9 14"/></svg>hoặc kéo thả tệp vào khung này</div></div>
+    </div>
     <div id="lists"></div>
-    <div style="margin-top:14px"><button class="btn ghost" id="bAddList">+ Thêm danh sách</button></div>
   </div>
 
   <div class="sec">
     <h2>❓ Đố vui</h2>
-    <p>Mỗi câu 3 đáp án A, B, C. Cột đáp án đúng ghi A / B / C (hoặc chép nguyên nội dung đáp án đúng). Tối đa 30 câu.</p>
-    <div class="card">
-      <div class="row"><span id="qState" style="font-weight:700"></span><span style="flex:1"></span>
-        <button class="btn red sm" id="bQDefault">Dùng lại bộ câu hỏi mặc định</button></div>
-      <textarea id="qPaste" placeholder="Dán bảng câu hỏi từ Excel vào đây…"></textarea>
-      <div id="qMap"></div>
-      <div id="qStat"></div>
+    <div class="up" data-mode="quiz">
+      <div class="ex">
+        <table class="xl"><tr><th>Câu hỏi</th><th>Đáp án A</th><th>Đáp án B</th><th>Đáp án C</th><th>Đáp án đúng</th></tr>
+          <tr><td>SGC là viết tắt của…?</td><td>…</td><td>…</td><td>…</td><td><b>B</b></td></tr></table>
+        <div class="cap">Đáp án đúng ghi A / B / C · tối đa 30 câu · không tải thì dùng bộ mặc định</div></div>
+      <div class="ways"><label class="btn gold big"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Tải tệp lên<input type="file" id="fQuiz" accept=".xlsx,.xlsm,.csv,.json" hidden></label>
+        <button class="btn ghost" id="bPasteQuiz"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2M9 12h6M9 16h4"/></svg>Dán từ Excel</button>
+        <div class="drop"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.9-2.6L4.4 14a1.5 1.5 0 0 1 2.4-1.8L9 14"/></svg>hoặc kéo thả tệp vào khung này</div></div>
     </div>
+    <div class="now"><span id="qState"></span></div>
+    <details class="more" id="qMore"><summary>Dán câu hỏi / dùng bộ mặc định</summary>
+      <div class="card">
+        <div class="row"><span style="flex:1"></span><button class="btn red sm" id="bQDefault">Dùng lại bộ câu hỏi mặc định</button></div>
+        <textarea id="qPaste" placeholder="Dán bảng câu hỏi từ Excel vào đây…"></textarea>
+        <div id="qMap"></div>
+        <div id="qStat"></div>
+      </div></details>
   </div>
 
   <div class="bar">
-    <button class="btn ghost" id="bExport">⬇ Xuất file dữ liệu</button>
-    <label class="btn ghost">⬆ Mở file Excel / dữ liệu<input type="file" id="fImport" accept=".xlsx,.xlsm,.csv,.json,application/json" hidden></label>
-    <button class="btn red" id="bReset">Xoá hết dữ liệu</button>
+    <button class="btn ghost" id="bExport" title="Lưu bản sao dữ liệu để mang sang máy khác">⬇ Lưu bản sao</button>
+    <label class="btn ghost" title="Mở file Excel hoặc bản sao .json">⬆ Mở bản sao<input type="file" id="fImport" accept=".xlsx,.xlsm,.csv,.json,application/json" hidden></label>
+    <button class="btn red" id="bReset">Xoá hết</button>
     <span class="sp"></span>
-    <button class="btn gold" id="bSave">Lưu &amp; về trình chiếu</button>
+    <button class="btn gold big" id="bSave">Lưu &amp; trình chiếu</button>
   </div>
 </div></div>
+<script type="text/plain" id="mauXlsx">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</script>
 <div id="toast"></div>
 <div id="dropz"><div><b>Thả file danh sách vào đây</b><small>File Excel (.xlsx) có cột Mã&nbsp;NV + Họ&nbsp;và&nbsp;tên<br>hoặc file dữ&nbsp;liệu&nbsp;.json</small></div></div>
 
@@ -340,7 +405,7 @@ function listCard(L,idx){
 function renderLists(){
   const box=$('#lists'); box.innerHTML='';
   draft.lists.forEach((L,i)=>box.appendChild(listCard(L,i)));
-  if(!draft.lists.length) box.innerHTML='<div class="card" style="color:#b9cbf3;font-weight:600">Chưa có danh sách nào. Bấm “+ Thêm danh sách”.</div>';
+  if(!draft.lists.length) box.innerHTML='';
 }
 function renderQ(){
   $('#qState').innerHTML = draft.questions.length ? `<span style="color:#8ff0b0">✓ Đang dùng bộ câu hỏi đã dán: ${draft.questions.length} câu</span>` : '<span style="color:#b9cbf3">Đang dùng bộ câu hỏi mặc định “Đố bạn hiểu SGC?” (15 câu)</span>';
@@ -381,6 +446,17 @@ $('#bExport').addEventListener('click',()=>{
   document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500);
   toast('Đã xuất file dữ liệu (xem thư mục Tải về)');
 });
+
+/* 28/12: nút tải lên từng phần, file mẫu, toàn màn hình trong Cài đặt */
+$('#fPeople').addEventListener('change',e=>{ const f=e.target.files[0]; e.target.value=''; if(f) ingestFile(f,'people'); });
+$('#fQuiz').addEventListener('change',e=>{ const f=e.target.files[0]; e.target.value=''; if(f) ingestFile(f,'quiz'); });
+$('#bFull').addEventListener('click',()=>fullscreen());
+$('#bPasteQuiz').addEventListener('click',()=>{ $('#qMore').open=true; $('#qPaste').focus(); $('#qPaste').scrollIntoView({block:'center',behavior:'smooth'}); });
+$('#bMau').addEventListener('click',()=>{
+  const b=atob($('#mauXlsx').textContent.trim()), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([u],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  a.download='Mau nhap du lieu - Tro choi su kien SGC.xlsx'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500);
+  toast('Đã tải file mẫu (xem thư mục Tải về)'); });
 $('#fImport').addEventListener('change',e=>{ const f=e.target.files[0]; e.target.value=''; if(f) ingestFile(f); });
 
 /* ===================== ĐỌC FILE EXCEL / JSON (kéo thả hoặc nút mở) ===================== */
@@ -442,7 +518,7 @@ function parseCSV(text){
   return parseTSV(text.replace(/\t/g,' ').split(/\r?\n/).map(l=>{ let o='',q=false; for(const ch of l){ if(ch==='"') q=!q; o+=(ch===d&&!q)?'\t':ch; } return o; }).join('\n'));
 }
 const SAMPLE_MNV=new Set(['4100123','4100456','4100789']);
-async function ingestFile(f){
+async function ingestFile(f,mode){
   const ext=(f.name.split('.').pop()||'').toLowerCase(), base=f.name.replace(/\.[^.]+$/,'');
   let lists=[], questions=null, notes=[];
   try{
@@ -476,6 +552,9 @@ async function ingestFile(f){
       if(questions && questions.length>30){ questions.length=30; notes.push('Chỉ dùng 30 câu đố đầu'); }
     }
   }catch(err){ console.error(err); toast('Không đọc được file này – kiểm tra lại đúng file Excel (.xlsx) hoặc .json',5000); return; }
+  if(mode==='people') questions=null; if(mode==='quiz') lists=[];
+  if(mode==='people' && !lists.length){ toast('Không thấy bảng danh sách trong file (cần cột Mã NV + Họ và tên)',5500); return; }
+  if(mode==='quiz' && !questions){ toast('Không thấy bảng câu hỏi trong file (cần cột Câu hỏi, Đáp án A, B, C, Đáp án đúng)',5500); return; }
   if(!lists.length && !questions){ toast('Không thấy bảng danh sách (cần cột Mã NV + Họ và tên) hay bảng câu hỏi trong file',5500); return; }
   const sum=[lists.map(l=>`${l.name} (${l.people.length} người)`).join(' · '), questions?`${questions.length} câu đố`:''].filter(Boolean).join(' · ');
   const warn=notes.length?` · ${notes.length} dòng cần xem lại (bấm C)`:'';
@@ -491,13 +570,16 @@ async function ingestFile(f){
 (function(){
   const z=$('#dropz'); let n=0;
   const hasFile=e=>e.dataTransfer && [...(e.dataTransfer.types||[])].includes('Files');
-  addEventListener('dragenter',e=>{ if(!hasFile(e)) return; e.preventDefault(); n++; z.classList.add('on'); });
-  addEventListener('dragover',e=>{ if(!hasFile(e)) return; e.preventDefault(); e.dataTransfer.dropEffect='copy'; });
-  addEventListener('dragleave',e=>{ if(!hasFile(e)) return; if(--n<=0){ n=0; z.classList.remove('on'); } });
-  addEventListener('drop',e=>{ if(!hasFile(e)) return; e.preventDefault(); n=0; z.classList.remove('on');
+  const inSetup=()=>$('#setup').classList.contains('on');
+  const hot=t=>document.querySelectorAll('.up[data-mode]').forEach(u=>u.classList.toggle('hot', !!t && u.contains(t)));
+  addEventListener('dragenter',e=>{ if(!hasFile(e)) return; e.preventDefault(); n++; if(!inSetup()) z.classList.add('on'); });
+  addEventListener('dragover',e=>{ if(!hasFile(e)) return; e.preventDefault(); e.dataTransfer.dropEffect='copy'; if(inSetup()) hot(e.target); });
+  addEventListener('dragleave',e=>{ if(!hasFile(e)) return; if(--n<=0){ n=0; z.classList.remove('on'); hot(null); } });
+  addEventListener('drop',e=>{ if(!hasFile(e)) return; e.preventDefault(); n=0; z.classList.remove('on'); hot(null);
     const f=e.dataTransfer.files[0]; if(!f) return;
     if(document.body.classList.contains('playing')) home();
-    ingestFile(f); });
+    const box=e.target && e.target.closest ? e.target.closest('.up[data-mode]') : null;
+    ingestFile(f, box ? box.dataset.mode : undefined); });
 })();
 $('#bReset').addEventListener('click',()=>{ if(!confirm('Xoá toàn bộ danh sách quay số và bộ câu hỏi đã dán trên máy này?')) return; draft={lists:[],questions:[]}; renderLists(); renderQ(); toast('Đã xoá trong bảng – bấm Lưu để áp dụng'); });
 
@@ -530,7 +612,7 @@ document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>lau
 const gear=$('#gear'), gearMenu=$('#gearMenu'); let gearT=null, idleT=null;
 function openGear(){ gearMenu.classList.add('on'); gear.classList.add('open'); }
 function closeGear(){ gearMenu.classList.remove('on'); gear.classList.remove('open'); clearTimeout(gearT); gearT=setTimeout(()=>{ if(!gear.matches(':hover')) gear.classList.remove('show'); },2500); }
-gear.addEventListener('click',e=>{ e.stopPropagation(); gearMenu.classList.contains('on')?closeGear():openGear(); });
+gear.addEventListener('click',e=>{ e.stopPropagation(); openSetup(); });
 gearMenu.addEventListener('click',e=>e.stopPropagation());
 document.addEventListener('click',()=>{ if(gearMenu.classList.contains('on')) closeGear(); });
 gearMenu.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ closeGear(); if(b.dataset.act==='setup') openSetup(); else fullscreen(); }));
